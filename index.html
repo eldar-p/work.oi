@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал государственных услуг</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .logo span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #0066cc;
+        }
+
+        .city {
+            color: #0066cc;
+            font-weight: 500;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .search-icon {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #9c27b0;
+            color: white;
+            border-radius: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .main-banner {
+            background: linear-gradient(135deg, #3a50e0, #4a6fe3);
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 80px;
+            cursor: pointer;
+        }
+
+        .category i {
+            font-size: 24px;
+        }
+
+        .category span {
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .updates-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .updates-header {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            align-self: flex-start;
+        }
+
+        .update-cards {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .update-card {
+            background-color: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .update-card i {
+            font-size: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            background-color: white;
+            border-radius: 20px;
+            padding: 0 15px;
+            margin: 20px auto;
+            max-width: 800px;
+            height: 40px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #0066cc;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .quick-action {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .content {
+            display: flex;
+            gap: 20px;
+            padding: 30px 20px;
+        }
+
+        .left-column {
+            flex: 2;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .status-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .status-card i {
+            font-size: 60px;
+            color: #66bb6a;
+            margin-bottom: 15px;
+        }
+
+        .status-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .payment-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .payment-card i {
+            font-size: 20px;
+            color: #0066cc;
+        }
+
+        .item {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-icon {
+            font-size: 24px;
+            color: #0066cc;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .item-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .item-status {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Иконки */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .icon-health { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-docs { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-benefits { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-car { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-family { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-education { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-passport { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-fines { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-property { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-more { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+        .icon-gov { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNjZjYyIgZD0iTTEyIDBoLTJ2MjRIMTJWMG0wIDBoMnYyNEgxMlYwaC0yWiIvPjwvc3ZnPg=='); }
+
+        .icon-star { color: #ffc107; }
+        .icon-flag { color: #ff9800; }
+        .icon-heart { color: #e91e63; }
+
+        .icon-search { font-size: 20px; }
+        .icon-user { font-size: 20px; }
+        .icon-menu { font-size: 24px; }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3a50e0, #4a6fe3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            position: relative;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: #3a50e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-eye {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 30%;
+            left: 25%;
+        }
+
+        .avatar-eye:nth-child(2) {
+            left: 55%;
+        }
+
+        .avatar-mouth {
+            position: absolute;
+            width: 30px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            bottom: 20%;
+            left: 35%;
+        }
+
+        .avatar-wings {
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: #4a6fe3;
+            border-radius: 50% 50% 0 0;
+            top: 50%;
+            left: -15px;
+        }
+
+        .avatar-wings:nth-child(2) {
+            right: -15px;
+            left: auto;
+        }
+
+        .avatar-button {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #0066cc;
+            border-radius: 50%;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .no-updates {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .no-updates i {
+            font-size: 60px;
+            color: #66bb6a;
+            margin-bottom: 15px;
+        }
+
+        .no-updates h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .no-updates p {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .categories {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .category {
+                width: 60px;
+            }
+            
+            .content {
+                flex-direction: column;
+            }
+            
+            .left-column, .right-column {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <span>госуслуги</span>
+        </div>
+        <div class="city">Москва</div>
+        <div class="nav">
+            <a href="#">Заявления</a>
+            <a href="#">Документы</a>
+            <a href="#">Платежи</a>
+            <a href="#">Помощь</a>
+            <div class="search-icon">🔍</div>
+            <div class="user-menu">
+                zov
+                <span>▼</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Banner -->
+    <div class="main-banner">
+        <div class="categories">
+            <div class="category">
+                <div class="icon icon-health"></div>
+                <span>Здоровье</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-docs"></div>
+                <span>Справки Выписки</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-benefits"></div>
+                <span>Пособия Пенсия Льготы</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-car"></div>
+                <span>Авто Права Транспорт</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-family"></div>
+                <span>Семья</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-education"></div>
+                <span>Дети Образование</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-passport"></div>
+                <span>Паспорта Регистрация</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-fines"></div>
+                <span>Штрафы Долги</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-property"></div>
+                <span>Стройка Недвижимость</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-more"></div>
+                <span>Прочее</span>
+            </div>
+            <div class="category">
+                <div class="icon icon-gov"></div>
+                <span>Ведомства</span>
+            </div>
+        </div>
+
+        <div class="updates-section">
+            <div class="updates-header">Посмотрите, что нового</div>
+            <div class="update-cards">
+                <div class="update-card">
+                    <span class="icon-star">⭐</span>
+                    <div>
+                        <div>Конкурсы и проекты для молодёжи</div>
+                        <span>→</span>
+                    </div>
+                </div>
+                <div class="update-card">
+                    <span class="icon-flag">🚩</span>
+                    <div>
+                        <div>Служба по контракту</div>
+                        <span>→</span>
+                    </div>
+                </div>
+                <div class="update-card">
+                    <span class="icon-heart">❤️</span>
+                    <div>
+                        <div>Полис ОМС всегда под рукой</div>
+                        <span>→</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Введите запрос...">
+                <button>→</button>
+            </div>
+
+            <div class="quick-actions">
+                <div class="quick-action">Сведения ЕГРН</div>
+                <div class="quick-action">Подать жалобу</div>
+                <div class="quick-action">Приставы</div>
+                <div class="quick-action">Запись к врачу</div>
+                <div class="quick-action">Электронная трудовая</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="left-column">
+            <div class="item">
+                <div class="item-icon">❌</div>
+                <div class="item-info">
+                    <div class="item-title">Заявление</div>
+                    <div class="item-date">26.03.23, 14:49</div>
+                    <div class="item-status">Сведения об оказанных медицинских услугах и их стоимости за указанны...</div>
+                    <div class="item-status">Отказано в предоставлении услуги</div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-icon">📄</div>
+                <div class="item-info">
+                    <div class="item-title">Документы</div>
+                    <div class="item-date">24.03.23, 23:09</div>
+                    <div class="item-status">Прикрепление к поликлинике</div>
+                    <div class="item-status">Данные обновлены</div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-icon">📄</div>
+                <div class="item-info">
+                    <div class="item-title">Документы</div>
+                    <div class="item-date">24.03.23, 23:09</div>
+                    <div class="item-status">Полис ОМС</div>
+                    <div class="item-status">Данные обновлены</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="status-card">
+                <div class="no-updates">
+                    <div class="icon">✅</div>
+                    <h3>    ВОЕННЫЙ КОМИССАРИАТ ГОРОДА МОСКВЫ
+    [Название конкретного районного военкомата, например: Центрального административного округа]  
+
+    ПОВЕСТКА № 2026/105  
+
+    Гражданину: Иванову Ивану Ивановичу
+    Год рождения: 2005
+    Место жительства: г. Москва, ул. ZOV, д. 22, кв. 8  
+
+    На основании решения призывной комиссии Центрального административного округа г. Москвы от «28» декабря 2025 г.  
+
+    ПРИКАЗЫВАЮ явиться:  
+
+        в Военный комиссариат ЦАО г. Москвы  
+        по адресу: г. Москва, ул. Садовая-Каретная, д. 8, стр. 1  
+        3 января 2026 года в 09:00
+
+    Цель явки: участие в заседании призывной комиссии и отправка к месту прохождения военной службы.  
+
+    При себе иметь:
+    — паспорт гражданина РФ,
+    — военный билет или временное удостоверение (при наличии),
+    — медицинские документы (если имеются),
+    — справку с места учёбы/работы,
+    — две фотографии 3×4 см.  
+
+    Невыполнение требований настоящей повестки влечёт ответственность в соответствии с законодательством Российской Федерации (ст. 328 УК РФ — уклонение от прохождения военной службы).  
+
+    Военный комиссар ЦАО г. Москвы
+    подпись ИВАНОВ ИВАН ИВАНОВИЧ /Ф. И. О./
+    «28» декабря 2025 г.</h3>
+                </div>
+            </div>
+            <div class="payment-card">
+                <div class="icon">💳</div>
+                <div>Платежи по квитанции</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
